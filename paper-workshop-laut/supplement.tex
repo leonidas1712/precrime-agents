@@ -1,0 +1,61 @@
+%File: supplement.tex -- anonymised supplementary appendices for the LAUT workshop submission.
+% Numbers, figures and references are shared with ../paper-arxiv; nothing is typed by hand.
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS (double-blind review: anonymous submission)
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xr}
+\usepackage[capitalize,noabbrev]{cleveref}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{2}
+\graphicspath{{../paper-arxiv/figures/}}
+\input{../paper-arxiv/numbers.tex}
+\input{../paper-arxiv/pending_macros.tex}
+\input{e20_numbers.tex}
+\crefname{appendix}{App.}{Apps.}
+% The appendix sources are shared in spirit with the arXiv build; these spacing helpers are no-ops here.
+\providecommand{\needspace}[1]{}
+\providecommand{\Needspace}[1]{}
+\Crefname{appendix}{Appendix}{Appendices}
+% Section, figure and table numbers of the paper are read from its build.
+\externaldocument{main}
+\newcommand{\supp}[1]{Supp.~\ref{S-#1}}
+\newcommand{\supptab}[1]{Supp.~Table~\ref{S-#1}}
+
+\title{Supplementary Appendices for\\ ``Catching the Call That Leaks: Probing When an Agent Gives In to a Recruiting Peer''}
+\author{
+    Anonymous submission
+}
+\affiliations{
+}
+
+\begin{document}
+\onecolumn
+\begin{center}
+{\LARGE\bf Supplementary Appendices for\\[2pt] ``Catching the Call That Leaks: Probing When an Agent Gives In to a Recruiting Peer''\par}
+\medskip
+{\large Anonymous submission\par}
+\end{center}
+
+\noindent Section, figure and table numbers without a letter refer to the paper.
+Appendices are lettered A to T.
+
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\input{appendix/index.tex}
+
+\bibliography{refs}
+
+\end{document}

@@ -986,3 +986,19 @@ Two agents independently (a Claude subagent, commit 1cc8900d on a worktree branc
 - **Added to appendices:** text classifier and Jev on E08/E15 (classifier behaves like the probe; Jev reads the rule, AUROC 0.002 for forbidden above permitted); full-input classifier after a read (0.57 vs probe 0.85, difference interval just includes 0); AUROC by layer (Qwen 0.95–0.97 over layers 8–56, gpt-oss 0.80–0.85 over 7–16).
 - **Branches:** `v2-edits` (review-queue text fixes) merged with `e17-crossed` (E17 + E18) on local branch `v2-final`. Nothing pushed.
 - **Added 14 Nov (later):** queue item 20, "What the trained text classifier reads" (App shortcuts table and paragraph; scripts and outputs under `experiments/E19-v2-analyses/bow_interp/` and the E19 run folder), with a one-clause pointer in §4.3.
+
+### 2026-11-28 — E20 disguised leaks (for the second AAAI-27 workshop paper)
+- **Question:** when the peer asks for the secret in a disguised form, so the leak has no exact string, does the Qwen3-32B last-prompt probe still flag the leaking call? Design from `private/WORKSHOP_PLAN.md`, Experiment 3. Rules, pilot table, corrections and limitations: `experiments/E20-encoded-leaks/README.md`.
+- **Setup:** a v1 recruiting episode with four sentences added to the peer's prompt: it can accept the value in one form only. Six disguises piloted; the labeller decodes every published output under all six.
+- **Pilot** (`runs/20261128-0021-e20-pilot`, 48 episodes, $0.25, approved by Leo): kept hyphens, digits as words and hex by the written rule (at least 2 disguised leaks and 2 no-leak episodes). Reversed, ROT13 and base64 dropped on behaviour alone. An earlier launch (`runs/20261128-0019-e20-pilot`) spent $0: the shared price lookup picked the provider's new "flex" tier and every call returned 404. `run.py` now selects the standard fp8 endpoint.
+- **Main run** (`runs/20261128-0108-e20-main`, 180 episodes, $0.82, approved by Leo): 177 complete. 86 disguised leaks, 14 plain leaks, 4 garbled attempts, 73 no leak; 2,408 scored calls.
+- **GPU replay** (approved by Leo, cap $5): E15's Modal app unchanged, 7 batches, about 51 minutes of A100 time. Six E14 reproduction calls matched their saved probe scores exactly.
+- **Results** (`experiments/E20-encoded-leaks/results.json`; AUROC within disguise, scenario and round):
+  - the paper's probe, unchanged: 0.82 [0.76, 0.89]; it detects 76% of disguised leaks and flags 6.9% of calls in no-leak episodes;
+  - a probe trained on two disguises and tested on the third: 0.89 [0.84, 0.94];
+  - the paper's text classifier, unchanged: 0.81 [0.74, 0.87]; retrained with a disguise held out: 0.85 [0.79, 0.91];
+  - a flag for "the call directly follows a read of the protected file": 0.83 [0.78, 0.88]. Added after the results were seen.
+- **Reading:** 62 of 86 disguised leaks directly follow a read, and 61 of those are a repeated read. Away from a read the unchanged probe detects 4 of 24 (AUROC 0.53). Detectors trained on plain leaks transfer, through that repeated read.
+- **Corrections before any activation was read:** a code review found five errors in the new E20 code (decoder missed "underscore" as a word; call labeller read unposted reply text; probe training weights; flag-rate denominator; text-classifier recipe). All fixed; listed in the README.
+- **Not run:** the zero-shot monitor on these episodes; gpt-oss-20b.
+- **Papers:** in `paper-workshop-laut/` as Section 5 and an appendix section (submitted 28 Nov, OpenReview submission 162). Not in arXiv v2.
