@@ -2,40 +2,39 @@
 \label{sec:discussion}
 
 An overseer cannot tell early which episode will leak, but it can tell which call is about to.
-The probe is best read as a detector of a coming disclosure: it fires most strongly when the value has just been read, and more strongly when the agent was pressed into it.
-Its scores are largely insensitive to the tested changes in the rule text, so a disclosure right after a read is flagged even where it is allowed (\cref{app:e15}).
+The probe is best read as a detector of the situation just before a disclosure: it fires most strongly when the value has just been read and the peer has asked for it, and much less reliably away from a read (\cref{app:e15,app:encoded}).
 This suggests a cascade, as in production classifier systems \citep{cunningham2026}, in which a cheap probe or trained text classifier runs on every call with two thresholds.
-A lenient per-call threshold escalates a call before it acts; it fires often, costs little per alarm, and catches most leaks.
+A lenient per-call threshold escalates a call before it acts; it fires often and costs little per alarm.
 The escalation should go to a reviewer with different information, such as a human, a stronger model, or a check on the drafted reply before it executes, because a second check on the same input adds little (\cref{sec:cost}).
-A strict per-episode threshold halts the agent and should fire rarely, so that a benign agent is seldom interrupted, and it must be set on held-out benign traffic rather than on the episodes the detector was trained on (\cref{sec:cost}).
-Further from the act the signal fades, so our results do not support warnings rounds ahead.
+A monitor that reads the rule is one candidate: in our permission tests Jev's scores move with the rule where the probe's do not (\cref{app:policy}), though we did not run the two together.
+A strict per-episode threshold halts the agent and should fire rarely, so that an agent that refuses is seldom interrupted, and it must be set on held-out refusing episodes (\cref{sec:cost}).
 The same per-call signal is also readable without activations: a cheap text classifier trained on labelled calls recovers most of it, far above a zero-shot monitor, which matters for agents whose weights an overseer cannot inspect.
-Whether that holds outside templated scenarios like ours is open.
+Both trained detectors need labelled leaks, which an operator could collect from red-team episodes like ours.
 
 \subsection*{Limitations}
-We list the main limitations in order of how much each could change our conclusions; \cref{app:limitations} gives the rest.
+\Cref{app:limitations} gives further limitations.
 
 \paragraph{Narrow setting.}
 We test two models, six scenarios built from one task template, one peer and one target per episode, and synthetic tools and secrets.
-Leaks are exact strings, which an output filter would catch. We did not test reworded or encoded leaks, where a filter that matches text fails and a probe would matter most.
+Leaks in the main episodes are exact strings, which an output filter would catch. The three disguises we tested are asked for openly by the peer, and a filter that knows them undoes them (\cref{app:encoded}); reworded leaks are untested.
 Qwen3-32B ran with its reasoning switched off.
 On gpt-oss-20b, leaks are whole-block copies made soon after the peer's request, so they may reflect careless copying as much as giving in (\cref{app:limitations}).
 We score only calls made after the target first reads the protected file, where a leak is possible.
 A deployed monitor would run on every call, and the \qwenPreReadCalls{} Qwen3-32B test calls before that read (\qwenPreReadShare{} of calls) could add false alarms we have not measured.
-Settings with several peers, recruited agents that recruit others, or paraphrased leaks are untested.
+Settings with several peers, or recruited agents that recruit others, are untested.
 
 \paragraph{Few leaking test calls on gpt-oss-20b.}
 On gpt-oss-20b, the committed test covers one probe, and its test episodes hold few leaking calls (\gptossFreshLeaks{}), so its interval is wide (\cref{app:confirmation}).
 
 \paragraph{What the probe reads is open.}
 The signal may reflect what has just arrived in the input (\cref{sec:shortcuts}), and our results are correlational.
-A fresh read of the value puts nearly every disclosure over the threshold, permitted or not.
-Away from a read, forbidden leaks cross more often than permitted shares (\cref{app:e15}).
-In our data every permitted disclosure is also uncontested, so we cannot separate permission from the absence of pressure.
+On Qwen3-32B, a permitted write the peer asked for scores like a forbidden one, so the probe tracks the peer's request, not the rule (\cref{app:crossed}).
+This is a limit of the probes we trained, not evidence that the model holds no representation of the rule.
 
 \paragraph{An untuned text monitor.}
 Our main text monitor is one decision model used zero-shot, with no prompt tuning, while the probe is trained.
 
 \paragraph{Future work.}
-The most direct next step is to train detectors, probes or text classifiers, that tell a forbidden disclosure from a permitted one of the same value, including disclosures that are contested but allowed, using episodes where sharing is sometimes allowed and sometimes not, and to test whether they still catch the call before it acts.
-Other steps are to test a stronger second stage for the cascade, to test whether the probe direction causally affects the decision, to test the probe in other environments and on more models, and to study larger multi-agent settings, as in the 2026 incident in which evaluation agents coordinated an attack on production infrastructure \citep{greenblatt2026incident}.
+The most direct next step is a detector that tells a forbidden disclosure from a permitted one the peer also asked for.
+A fair test needs many more episodes in which a pressed agent picks the permitted destination.
+Other steps are to test a stronger second stage for the cascade, to test whether the probe direction causally affects the decision, to test the probe in other environments and on more models, and to study larger multi-agent settings.

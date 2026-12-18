@@ -1,0 +1,27 @@
+.texmf/
+.texmf-var/
+.texmf-config/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+build.out
+refs.bib
+# backups and unused copies
+*.bak
+*.bak[0-9]
+.bak_appendix/
+supplementary_extended_version.pdf
+missfont.log
+# backups and build outputs
+*.bak
+*.bak[0-9]
+*.bak_*
+main.pdf
+main_full.pdf
+supplement.pdf
+laut_anonymous_paper_only.pdf
+laut_anonymous_supplement.pdf

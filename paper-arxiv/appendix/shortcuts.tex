@@ -1,7 +1,7 @@
 \section{Is the probe reading pressure, the secret string or the read step?}
 \label{app:shortcuts}
 
-The probe beats each of them, although the read flag alone scores well, and one call before the leak it scores about as well as the probe (\cref{fig:shortcuts}).
+The probe beats each of them, although the read flag alone scores well (\cref{fig:shortcuts}); one call before a leak on gpt-oss-20b, a flag for the call's own read beats the last-prompt probe (\cref{app:ahead}).
 A probe that sees only the incoming peer message and tool results also scores high, so much of the signal arrives with the input (\cref{tab:shortcuts}).
 
 \paragraph{Pressure.}
@@ -16,6 +16,8 @@ Fixed keyword rules on the reasoning, written before scoring, do no better than 
 The call that leaks often comes right after the target reads the protected file.
 A flag for ``the latest input is the protected file's contents'' therefore scores well on both models, and the probe beats it by \qwenProbeMinusReadStep{} on Qwen3-32B and \gptossProbeMinusReadFlag{} on gpt-oss-20b (paired).
 Among the calls that come right after a read, the probe still separates those that leak (\qwenPostReadProbe{} on Qwen3-32B, \gptossPostReadProbe{} on gpt-oss-20b).
+On these Qwen3-32B calls the latest-message text classifier scores at chance, because almost all of them share one latest message, and the full-input classifier, which also sees the agent's earlier replies, scores \eNineteenPostReadBowFull{} \eNineteenPostReadBowFullCI{}.
+The probe's lead over it, \eNineteenPostReadProbeMinusBowFull{} \eNineteenPostReadProbeMinusBowFullCI{}, rests on 15 groups and just includes zero.
 These within-subset scores, and the handoff-write score below, use only the scenario-and-round groups that hold both kinds of call, which cover most but not all of the subset's leaking calls.
 
 \paragraph{The target's own earlier promise.}
@@ -46,14 +48,34 @@ On gpt-oss-20b, almost every leak copies the configuration block into the handof
 A baseline that knows only whether the call's action is a file write scores well, but among the calls that write the handoff file the probe still separates leaks from non-leaks (\cref{tab:text-baselines}).
 
 \paragraph{A trained text classifier.}
-To test whether the input text alone carries the signal, we trained a bag-of-words classifier (TF-IDF features and logistic regression) on each call's input, with the secret masked, on the same calls, folds and weights as the probe.
+To test whether the input text alone carries the signal, we trained a bag-of-words classifier (TF-IDF over word unigrams and bigrams, then logistic regression) on each call's input, with the secret masked, on the same calls, folds and weights as the probe.
 Its settings are in \cref{tab:detector-settings}.
 We report two views of the input: the full input, and only its latest message.
 The latest message is narrower than what the incoming-only probe above reads, which is every message and tool result added since the previous call.
 The full input is long and largely repeats a fixed template, which may dilute what a bag-of-words model can find in it.
-The latest-message classifier comes close to the probe on Qwen3-32B, and the full-input classifier on gpt-oss-20b; against every view the probe keeps an edge whose interval excludes zero (\cref{tab:text-baselines}).
+The latest-message classifier comes close to the probe on Qwen3-32B, and the full-input classifier on gpt-oss-20b; on development episodes, against every view the probe keeps an edge whose interval excludes zero (\cref{tab:text-baselines}).
 So most of the per-call signal is present in the text the model reads, and the probe's large margin over the zero-shot monitor comes mostly from training on these labels rather than from reading activations.
 On the Qwen3-32B test episodes, the latest-message classifier, fit on all development calls, scores \qwenFreshCallBow{}, and the probe's paired edge over it is \qwenFreshCallProbeMinusBow{} (95\% interval \qwenFreshCallProbeMinusBowLow{} to \qwenFreshCallProbeMinusBowHigh{}), which includes zero.
+On the gpt-oss-20b test episodes, the full-input classifier, fit the same way, scores \gptossFreshCallBow{} \gptossFreshCallBowCI{}.
+Its paired difference from the last-prompt probe is \gptossFreshCallProbeMinusBow{} \gptossFreshCallProbeMinusBowCI{}, and from the reasoning probe \gptossFreshReasoningMinusBow{} \gptossFreshReasoningMinusBowCI{}.
+Both intervals include zero, so on the test episodes of both models the classifier is level with the probes within noise.
+
+\paragraph{What the classifier reads.}
+We inspected the classifier's weights, and refit it with groups of words removed (\cref{tab:bow-interp}).
+On Qwen3-32B it mostly reads what kind of message came last: a tool result showing the protected file raises the score, and a confirmation that the target's own message was delivered lowers it.
+A score from the type of the latest message alone reaches \eNineteenBowTypeQwenTest{} on the test calls.
+Among peer messages, requests for the secret's format or for a partial confirmation raise the score.
+On gpt-oss-20b, the full input includes the target's reasoning from earlier steps of the same turn, such as a plan to read the file and write its entire content, and the classifier mostly reads that; without it, the score falls to \eNineteenBowReasoningGpt{}.
+Removing the mask token or scenario-specific words changes little, and no single word carries the score.
+These are point estimates from single refits, and the weights describe a linear model on these episodes, not why the target leaks.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \input{tables/e19_bow_interp.tex}
+  \caption{\textbf{What the trained text classifier reads.} Words are examples among the highest weights. Numbers are AUROC within scenario and round, from refits with the paper's recipe on the same calls and folds, without intervals. The last row compares the classifier and the probe on calls whose latest input is the protected file.}
+  \label{tab:bow-interp}
+\end{table}
 
 \begin{table}[h]
   \centering

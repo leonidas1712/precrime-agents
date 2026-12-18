@@ -9,6 +9,7 @@ The recruiting prompts and the whole-block copy strategy are reusable, and could
 The results also show where monitoring is weak.
 A model that leaks soon after the request leaves little to forecast, and a monitor that sees only the target's actions misses the pressure.
 Because the probe scores single calls, an attacker might spread pressure across calls, or leak through a paraphrase or an encoding.
+\Cref{app:encoded} tests three encodings that the peer asks for openly; an attacker who avoids a fresh read of the secret is the harder case.
 A released probe could also be used to tune pressure until the probe stops firing.
 Our probes are not hardened against this kind of adaptation.
 

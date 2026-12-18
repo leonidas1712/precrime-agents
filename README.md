@@ -126,10 +126,29 @@ The checksum-pinned [data-v1 release](https://github.com/leonidas1712/collusion-
 scripts/fetch_run_data.sh
 ```
 
+The transcripts of the three follow-up experiments are in a second release, [data-v2](https://github.com/leonidas1712/precrime-agents/releases/tag/data-v2), about 54 MB, expanding to about 1.2 GB:
+
+| Archive | What it holds |
+|---|---|
+| `e14-e15-permitted-sharing-episodes.tar.gz` | Episodes under a rule that permits sharing (paper Appendix I), 12 runs |
+| `e17-crossed-destinations-episodes.tar.gz` | Crossed-destination episodes, pilots and main runs (Appendix J), 5 runs |
+| `e20-disguised-leaks-episodes.tar.gz` | Disguised-leak episodes, pilot and main run (Appendix K), with the call labels and probe scores |
+
+Restore them from the repository root with:
+
+```bash
+gh release download data-v2 -R leonidas1712/precrime-agents
+shasum -a 256 -c SHA256SUMS
+for f in e1*-episodes.tar.gz e20-*-episodes.tar.gz; do tar -xzf "$f"; done
+```
+
+Each archive unpacks into `runs/<run>/episodes/`, beside the run metadata that is already in git.
+
 Not in git:
 - saved activations and the arrays built from them (the GPU replay regenerates them);
 - fitted probe models;
-- the gpt-oss-20b transcripts (in the data release);
+- the gpt-oss-20b transcripts (in the data-v1 release);
+- the episode transcripts of the permitted-sharing, crossed-destination and disguised-leak experiments (in the data-v2 release);
 - API keys.
 
 ### What it costs to rerun

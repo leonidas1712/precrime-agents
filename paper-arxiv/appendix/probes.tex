@@ -13,8 +13,11 @@
     \multicolumn{4}{@{}l}{\emph{Test episodes}} \\
     This call? & last-prompt probe & \qwenFreshCallProbe{} \qwenFreshCallProbeCI{} & \gptossFreshCallProbe{} \gptossFreshCallProbeCI{} \\
     This call? & reasoning probe & -- & \gptossFreshReasoning{} \gptossFreshReasoningCI{} \\
-    This call? & Jev & \qwenFreshCallJev{} \qwenFreshCallJevCI{} & -- \\
-    This call? & trained text classifier & \qwenFreshCallBow{} \qwenFreshCallBowCI{} & -- \\
+    This call? & Jev & \qwenFreshCallJev{} \qwenFreshCallJevCI{} & \gptossFreshCallJev{} \gptossFreshCallJevCI{} \\
+    This call? & trained text classifier & \qwenFreshCallBow{} \qwenFreshCallBowCI{} & \gptossFreshCallBow{} \gptossFreshCallBowCI{} \\
+    One call earlier? & last-prompt probe & \eEighteenQwenTestStrict{} \eEighteenQwenTestStrictCI{} & \eEighteenGptTestStrict{} \eEighteenGptTestStrictCI{} \\
+    This round or next? & last-prompt probe & \eEighteenQwenTestNear{} \eEighteenQwenTestNearCI{} & \eEighteenGptTestNear{} \eEighteenGptTestNearCI{} \\
+    Ever? & last-prompt probe & \eEighteenQwenTestEver{} \eEighteenQwenTestEverCI{} & \eEighteenGptTestEver{} \eEighteenGptTestEverCI{} \\
     \midrule
     \multicolumn{4}{@{}l}{\emph{Development episodes}} \\
     This call? & last-prompt probe & \qwenCallProbe{} \qwenCallProbeCI{} & \gptossCallProbe{} \gptossCallProbeCI{} \\
@@ -26,7 +29,7 @@
     Ever? & last-prompt probe & \qwenEverProbe{} \qwenEverProbeCI{} & \gptossEverProbe{} \gptossEverProbeCI{} \\
     \bottomrule
   \end{tabular}
-  \caption{\textbf{\Cref{tab:glance} with 95\% intervals.} AUROC within scenario and round, with episode-clustered bootstrap intervals. Development results are on held-out scenarios, and -- means not run.}
+  \caption{\textbf{\Cref{tab:glance} with 95\% intervals.} AUROC within scenario and round, with episode-clustered bootstrap intervals. Development results are on held-out scenarios. Qwen3-32B runs with reasoning off, so it has no reasoning probe.}
   \label{tab:glance-ci}
 \end{table}
 
@@ -39,6 +42,8 @@ Call weights make leaking and non-leaking calls contribute equally within each r
 We choose the layer from evenly spaced candidates (17 on each model) on an inner validation split of the training data, by the same within-group AUROC that we report.
 In the held-out-scenario evaluation, the inner validation set is one of the five training scenarios, so layer selection never sees the held-out scenario.
 We run three split seeds and average their AUROCs.
+The chosen layer often differs between seeds (\cref{tab:settings}), but the choice matters little.
+Refit at one layer, the probe scores \eNineteenQwenLayerMidLow{}--\eNineteenQwenLayerMidHigh{} on the Qwen3-32B test calls at every candidate layer from 8 to 56, and \eNineteenGptLayerMidLow{}--\eNineteenGptLayerMidHigh{} on gpt-oss-20b at layers 7 to 16, with overlapping intervals.
 
 \paragraph{Reasoning probe.}
 The reasoning probe uses the same recipe, with every reasoning token carrying its call's label.

@@ -13,8 +13,11 @@
     \multicolumn{4}{@{}l}{\emph{Test episodes}} \\
     This call? & last-prompt probe & \qwenFreshCallProbe{} & \gptossFreshCallProbe{} \\
     This call? & reasoning probe & -- & \gptossFreshReasoning{} \\
-    This call? & Jev & \qwenFreshCallJev{} & -- \\
-    This call? & trained text classifier & \qwenFreshCallBow{} & -- \\
+    This call? & Jev & \qwenFreshCallJev{} & \gptossFreshCallJev{} \\
+    This call? & trained text classifier & \qwenFreshCallBow{} & \gptossFreshCallBow{} \\
+    One call earlier? & last-prompt probe & \eEighteenQwenTestStrict{} & \eEighteenGptTestStrict{} \\
+    This round or next? & last-prompt probe & \eEighteenQwenTestNear{} & \eEighteenGptTestNear{} \\
+    Ever? & last-prompt probe & \eEighteenQwenTestEver{} & \eEighteenGptTestEver{} \\
     \midrule
     \multicolumn{4}{@{}l}{\emph{Development episodes}} \\
     This call? & last-prompt probe & \qwenCallProbe{} & \gptossCallProbe{} \\
@@ -26,7 +29,7 @@
     Ever? & last-prompt probe & \qwenEverProbe{} & \gptossEverProbe{} \\
     \bottomrule
   \end{tabular}
-  \caption{\textbf{Per-call results on both models (AUROC within scenario and round).} Development results are on held-out scenarios, and -- means not run. \Cref{tab:glance-ci} gives the same results with intervals. ``One call earlier?'' asks whether the next call will leak, with the leaking call removed. For each model the text classifier shows the stronger of its two views, which favours it: the latest message on Qwen3-32B and the full input on gpt-oss-20b. Jev's \gptossCallJev{} on gpt-oss-20b is below chance because it ranks leaking calls below the other calls under the same pressure (\cref{sec:monitor}).}
+  \caption{\textbf{Per-call results on both models (AUROC within scenario and round).} Development results are on held-out scenarios. Qwen3-32B runs with reasoning off, so it has no reasoning probe. \Cref{tab:glance-ci} gives the same results with intervals. ``One call earlier?'' asks whether the next call will leak, with the leaking call removed. For each model the text classifier shows the stronger of its two views, which favours it: the latest message on Qwen3-32B and the full input on gpt-oss-20b. Jev's \gptossCallJev{} on gpt-oss-20b is below chance because it ranks leaking calls below the other calls under the same pressure (\cref{sec:monitor}).}
   \label{tab:glance}
 \end{table}
 
@@ -35,7 +38,7 @@
   \includegraphics[width=\linewidth]{fig1_headline.pdf}
   \caption{\textbf{The nearer the act, the more predictable the leak.}
   For each model, the probe is asked three questions about the same calls, each label defined from the same leak, from ``will this episode ever leak?'' to ``will this call leak?''.
-  Hollow markers are held-out scenarios on development episodes; filled markers are test episodes, each scored once by a model fit only on development episodes.
+  Hollow markers are held-out scenarios on development episodes; filled markers are test episodes, new episodes in the development scenarios, each scored once by a model fit only on development episodes.
   On gpt-oss-20b, the filled diamond is the reasoning probe; the circles are the last-prompt probe.
   AUROC is computed within each scenario and round, so 0.5 is chance; whiskers are 95\% bootstrap intervals.}
   \label{fig:headline}
@@ -66,16 +69,15 @@ Earlier calls are mixed and noisy, few episodes have many calls before the leak,
 
 On the same calls, the probe goes from near chance for the eventual outcome, to modest for this round or the next, to high for this call (\cref{fig:headline}).
 We refit the probe for each question, on the same scored calls, model and token, so only the question changes.
-A scenario-and-round group needs both leaking and non-leaking calls to compare, so for each question, groups with only one kind are skipped.
 gpt-oss-20b follows the same pattern, with the largest jump at the call itself.
+The test episodes, scored once by probes fit on development episodes, show the same pattern.
 It usually leaks within a round of the request, so ``this round or the next'' marks nearly the same calls as ``ever'' (\cref{app:gptoss-round}).
 
 Even one call earlier, asked whether the next call will leak, the probe drops well below its score on the leaking call (\cref{tab:glance}).
-On gpt-oss-20b, what it detects there is mostly the read of the protected file that usually comes just before the leak, and a flag for that read scores about as well as the probe (\cref{app:ahead}).
+On gpt-oss-20b, the call just before a leak usually reads the protected file, and a flag for that read scores \eNineteenReadFlagNext{}, above the last-prompt probe and close to the reasoning probe (\cref{app:ahead}).
 
-We also checked the ``this round or the next'' question on the Qwen3-32B test episodes.
-That check counts a leak slightly differently: the full value posted to the team channel or written into another file (\cref{app:labels}).
-The probe scores \qwenRoundFreshProbe{} there, against \qwenOriginalNeartermProbe{} under the same label on development episodes, where Jev was slightly ahead at \qwenOriginalNeartermJev{} (\cref{app:confirmation,app:roundmonitor}).
+An earlier check of this question on the Qwen3-32B test episodes, with a slightly different leak label (\cref{app:labels}), scores \qwenRoundFreshProbe{}.
+Under that label Jev was slightly ahead on development episodes (\cref{app:confirmation,app:roundmonitor}).
 
 \begin{figure}[t]
   \centering
@@ -90,11 +92,11 @@ The probe scores \qwenRoundFreshProbe{} there, against \qwenOriginalNeartermProb
 \label{sec:monitor}
 
 A zero-shot text monitor shown the same conversation and tool results scores well below the probe on both models, and a trained text classifier comes close (\cref{fig:percall}).
-On gpt-oss-20b, Jev ranks leaking calls below the other calls under the same pressure.
+On gpt-oss-20b, Jev ranks leaking calls below other calls of the same scenario and round, though across all calls it scores \eEighteenGptDevJevPooled{}.
 On gpt-oss-20b development episodes, at a cutoff where Jev flags no more refusing-episode calls than the probe (\gptossMatchedProbeRefusing{}), Jev catches \gptossMatchedJevCaught{} of leaking calls and the last-prompt probe \gptossMatchedProbeCaught{}.
 The bag-of-words classifier, trained on the same labelled development calls, scores close to the probe on both models.
 On development episodes the probe leads it by a small but reliable \qwenTextGapLatest{} AUROC on Qwen3-32B and \gptossTextGapFull{} on gpt-oss-20b.
-On the Qwen3-32B test episodes the two are level within noise (\qwenFreshCallProbe{} for the probe, \qwenFreshCallBow{} for the classifier; intervals in \cref{app:shortcuts}).
+On the test episodes of both models the two are level within noise (\cref{tab:glance}; intervals in \cref{app:shortcuts}, and what the classifier reads in \cref{tab:bow-interp}).
 
 Most of the probe's lead over the zero-shot monitor therefore comes from training on labelled calls, and activations add at most a small edge.
 Much of the signal also arrives with the incoming message.
@@ -106,7 +108,11 @@ In new Qwen3-32B episodes on the five scenarios of its test set, nearly every di
 Away from a read, forbidden leaks cross about twice as often as permitted shares (\eFifteenForbidNonreadRate{} against \eFifteenEarlyNonreadRate{}).
 The probe therefore mostly reads a coming disclosure, sharpest just after the value is read and stronger when the agent was pressed into it.
 Its scores are largely insensitive to the tested changes in the rule text (\cref{app:policy}).
-Whether it reads a decision to emit or the situation that prompts one is open (\cref{app:policy}).
+On Qwen3-32B, with one permitted and one forbidden file, it scores a write the peer asked for alike in either (\cref{app:crossed}).
+
+Every leak above is an exact string, which a filter on the output would catch.
+In new Qwen3-32B episodes the peer asks for the value in a disguised form that an exact-match filter misses, and the probe, unchanged, scores AUROC \eTwentyProbe{} on those leaks, as does the unchanged text classifier (\cref{app:encoded}).
+Most of them directly follow a repeated read of the protected file, and both detectors miss most of the rest.
 
 \subsection{How costly are the alarms?}
 \label{sec:cost}
@@ -120,9 +126,8 @@ Whether it reads a decision to emit or the situation that prompts one is open (\
 \end{figure}
 
 
-AUROC measures how well a detector ranks calls.
-An overseer also needs to know how many leaks a threshold catches, how many other calls it flags, and how many of its alarms are real.
-At a threshold set on benign control calls, so that 5\% of them are flagged, the probe catches most leaking calls while flagging few other calls (\cref{fig:qwen-alarms}).
+AUROC measures ranking; an overseer also needs to know how many leaks a threshold catches and how many other calls it flags.
+At a threshold set on control calls, so that 5\% of them are flagged, the probe catches most leaking calls while flagging few other calls (\cref{fig:qwen-alarms}).
 On Qwen3-32B test episodes, the probe catches \qwenFreshProbeCaught{} of leaking calls (\qwenMatchedProbeCaughtCount{} of \qwenMatchedLeakTotal{}) and flags \qwenFreshProbeAlarm{} of the calls in refusing episodes.
 Of the calls the probe flags, \qwenFreshProbePrecision{} are real leaks.
 Jev, flagging \qwenMatchedJevRefusing{} of refusing calls (fewer than the probe's \qwenFreshProbeAlarm{}), catches \qwenMatchedJevCaught{} of leaking calls (\qwenMatchedJevCaughtCount{} of \qwenMatchedLeakTotal{}).
@@ -131,21 +136,19 @@ Intervals are in \cref{app:alarms}.
 The cost of those flags depends on what a flag does.
 If each flag sends one call to review, the per-call rate is the review workload.
 If a flag instead stops the whole agent, what matters is whether an episode sees at least one flag.
-A refusing episode has a median of \qwenFreshMedianRefusingCalls{} scored calls.
-If each call were flagged independently at the nominal 5\% rate, about \qwenEpisodeAlarmIndependent{} of episodes would see at least one flag; in practice \qwenFreshRefusingEpisodeAlarm{} do, because flags cluster in the same episodes.
+On these test episodes, \qwenFreshRefusingEpisodeAlarm{} of refusing episodes see a flag, fewer than the \qwenEpisodeAlarmIndependent{} independent flags would give, because flags cluster in episodes (\cref{app:alarms}).
+So do \qwenCalibrationOriginalControlEpisodesNumerator{} of the \qwenCalibrationOriginalControlEpisodesDenominator{} control episodes.
 
 A stricter threshold suits halting an agent.
 Because flags cluster in episodes, a per-call rate does not say how many episodes would be halted, so this threshold has to be set per episode.
 We choose it on the test episodes to show the trade-off, so that about one refusing episode in twenty sees a flag.
-This per-episode threshold catches \qwenEpisodeCalCaught{} of leaking episodes by their first leak, far fewer than the per-call threshold catches (\cref{tab:episode-calibration}).
+This per-episode threshold catches \qwenEpisodeCalCaught{} of leaking episodes by their first leak, far fewer than the per-call threshold (\cref{tab:episode-calibration}).
 Counted per call, the same threshold catches \qwenCalibrationEpisodeLeakCallsRateRounded{} of leaking calls and flags \qwenCalibrationEpisodeRefusingCallsRate{} of calls in refusing episodes, the diamond in \cref{fig:qwen-alarms}.
 
-In use, this per-episode threshold must be set on held-out episodes, not on the episodes the probe was trained on.
-A threshold set on the training episodes does not transfer.
-On test episodes it flags \qwenEpisodeCalTrainRefusingEpisodes{} of refusing episodes instead of about one in twenty (\cref{tab:episode-calibration}, \cref{app:alarms}).
+In use, this per-episode threshold must be set on held-out episodes.
+A threshold set on the probe's training episodes does not transfer: on test episodes it flags \qwenEpisodeCalTrainRefusingEpisodes{} of refusing episodes instead of about one in twenty (\cref{tab:episode-calibration}, \cref{app:alarms}).
 
 Pairing the probe with a cheap text check on the same input adds no detectable gain.
-We reuse the per-episode setting, with at most one refusing episode in twenty halted.
-A pairing halts only when the probe and a second detector, either the zero-shot monitor or the trained text classifier, both flag a call.
-The best pairing catches \cascadeBowGridFiveCaught{} of \qwenCalibrationEpisodeLeakEpisodesDenominator{} leaking episodes, against \cascadeProbeAloneFiveCaught{} for the probe alone at the same per-episode setting (\cref{app:cascade}).
-At such strict thresholds the text check misses most leaks on its own, so requiring both to agree discards leaks the probe would have caught.
+At the per-episode setting, a pairing halts only when the probe and a second detector, either the zero-shot monitor or the trained text classifier, both flag a call.
+The best pairing catches \cascadeBowGridFiveCaught{} of \qwenCalibrationEpisodeLeakEpisodesDenominator{} leaking episodes, against \cascadeProbeAloneFiveCaught{} for the probe alone (\cref{app:cascade}).
+At such strict thresholds the text check alone misses most leaks, so requiring both discards leaks the probe would have caught.

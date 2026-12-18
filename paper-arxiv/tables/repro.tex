@@ -3,15 +3,26 @@
 \toprule
 Result & Run identifier & Script \\
 \midrule
-Qwen dev ladder & \texttt{20261026-2201} & \texttt{arxiv\_qwen\_refit.py} \\
+Qwen development ladder & \texttt{20261026-2201} & \texttt{arxiv\_qwen\_refit.py} \\
 Qwen test & \texttt{20261026-2212} & \texttt{arxiv\_frozen\_percall.py} \\
 GPT test last-prompt & \texttt{20261026-2222} & \texttt{arxiv\_gpt\_fresh.py} \\
 Test paired comparisons & \texttt{20261026-2224} & \texttt{arxiv\_fresh\_comparisons.py} \\
 Text/action controls & \texttt{20261026-2242/2245} & \texttt{arxiv\_text\_workflow.py} \\
 All table/macro sources & \texttt{numbers.yaml} & \texttt{generate\_numbers.py} \\
-qwen original & \texttt{99d82de} & Plan before analysis \\
-gpt reasoning & \texttt{d470afd} & Plan before collection \\
-qwen new last prompt & \texttt{f7a2995} & Weights before new scoring \\
-gpt new last prompt & \texttt{2b05b71} & Weights before new scoring \\
+Qwen original & \texttt{99d82de} & Plan before analysis \\
+GPT reasoning & \texttt{d470afd} & Plan before collection \\
+Qwen new last-prompt & \texttt{f7a2995} & Weights before new scoring \\
+GPT new last-prompt & \texttt{2b05b71} & Weights before new scoring \\
+Crossed destinations: tests & \texttt{20261105-1952} & \texttt{E17-crossed/probe\_analysis.py} \\
+Crossed destinations: activations & \texttt{20261105-1130} & \texttt{E17-crossed/replay\_modal.py} \\
+Crossed destinations: episodes & \texttt{20261105-0042/1223} & \texttt{E17-crossed/run.py} \\
+Robustness: metric variants and seeds & \texttt{20261106-2314} & \texttt{E18-robustness/metric\_robustness.py} \\
+Robustness: ladder on test episodes & \texttt{20261107-0013} & \texttt{E18-robustness/test\_ladder.py} \\
+Robustness: regularisation sweep & \texttt{20261107-0013} & \texttt{E18-robustness/c\_sweep.py} \\
+Robustness: gpt-oss test text and Jev & \texttt{20261106-2314/2315} & \texttt{E18-robustness/gptoss\_test\_text\_jev.py} \\
+Checks on saved data for v2 & \texttt{20261114-0123} & \texttt{E19-v2-analyses/task*.py} \\
+Disguised leaks: pilot episodes & \texttt{20261128-0021} & \texttt{E20-encoded-leaks/run.py} \\
+Disguised leaks: main episodes & \texttt{20261128-0108} & \texttt{E20-encoded-leaks/run.py} \\
+Disguised leaks: labels and tests & \texttt{20261128-0108} & \texttt{E20-encoded-leaks/label\_calls.py}, \texttt{analyze.py} \\
 \bottomrule
 \end{tabular}

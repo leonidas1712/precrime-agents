@@ -9,5 +9,9 @@ Qwen last-prompt & Current-call emission & No & Newly fixed, previously inspecte
 GPT last-prompt & Current-call emission & No & Newly fixed, previously inspected \\
 TF-IDF / action controls & Current-call emission & No & Qwen latest-message classifier scored once on test; others none \\
 Rule-change replay (Qwen) & Current-call emission & Existing calls; no generation & A first replay did not reproduce the saved scores and was discarded; the reported replay holds the saved reply fixed and reproduces them. \\
+Crossed destinations (Qwen) & First secret write after the request; its file & Yes: design, tests and criteria before the episodes; layer before the replay & Test 1 met; gain over setup details and Test 2 not met; monitor comparison not run \\
+Robustness and coverage checks & Same labels; three AUROC variants; gpt-oss test Jev and text classifier & No: chosen after the results, to answer reviewer questions & No conclusion changes; Jev below chance only within round \\
+v2 checks on saved data & Same labels as the paper & No: run after the paper & Read flag beats last-prompt probe one call ahead; text classifier and Jev added to policy tests; layers flat \\
+Disguised leaks (Qwen) & First output holding the secret only after a disguise is undone & Yes for the labels, the two tests and the text classifiers, before the episodes; no for the flag for a read and the split by it & Unchanged probe and text classifier flag most disguised leaks; a flag for a read scores as well; away from a read both are near chance \\
 \bottomrule
 \end{tabular}
