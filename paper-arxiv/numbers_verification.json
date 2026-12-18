@@ -6014,6 +6014,431 @@
       "key": "eNineteenBowPostReadProbeGpt",
       "source": "runs/20261114-0123-e19-v2-analyses/bow_interp/results.json",
       "sha256": "995b7131f4aea81aa91813de8a0042c2b034da0cd037f4f439b655c7735d6de5"
+    },
+    {
+      "key": "eTwentyEpisodes",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyComplete",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyIncomplete",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentySpacedDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyWordsDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyHexDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentySpacedPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyWordsPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyHexPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentySpacedGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyWordsGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyHexGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentySpacedNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyWordsNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyHexNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyDisguisedRate",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotEpisodes",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotSpacedDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotSpacedPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotSpacedGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotSpacedNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotWordsDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotWordsPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotWordsGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotWordsNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotHexDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotHexPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotHexGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotHexNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotReversedDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotReversedPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotReversedGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotReversedNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotRotDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotRotPlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotRotGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotRotNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotBaseDisguised",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotBasePlain",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotBaseGarbled",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyPilotBaseNoLeak",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyAfterReadLeaks",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyRepeatReadLeaks",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyFirstReadLeaks",
+      "source": "experiments/E20-encoded-leaks/summary_counts.json",
+      "sha256": "9b3fc8c5d40ee7c99170a6a54269ada4123772cb13a3fb72623c17b1c7044887"
+    },
+    {
+      "key": "eTwentyCalls",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyProbe",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyProbeSpaced",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyProbeWords",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyProbeHex",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyProbeAway",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldProbe",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldProbeSpaced",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldProbeWords",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldProbeHex",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldProbeAway",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyText",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyTextSpaced",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyTextWords",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyTextHex",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyTextAway",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldText",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldTextSpaced",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldTextWords",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldTextHex",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyHeldTextAway",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyReadFlag",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyReadFlagSpaced",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyReadFlagWords",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyReadFlagHex",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyAwayPositives",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyGroups",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyCaught",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyNoLeakFlag",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyNoLeakEpisodeFlag",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyCaughtAfterRead",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyCaughtAway",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyCaughtAwayN",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyAwayLeaks",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyPlainCaught",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyLeakAfterRead",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
+    },
+    {
+      "key": "eTwentyNoLeakAfterRead",
+      "source": "experiments/E20-encoded-leaks/results.json",
+      "sha256": "712370eb04bdd4d06c6b762fb61881b943adf49280ee6446d91dc45b23033856"
     }
   ],
   "pending": []

@@ -3,9 +3,9 @@
 
 \paragraph{Probes on agents under attack.}
 Probes can detect that a tool-using agent has been exposed to prompt injection \citep{dong2026}, separate hijacked from resisted trajectories \citep{yu2026}, and read agents that were told to collude \citep{rose2026}.
-\citet{fomin2026} warn that such probes may read the situation rather than the action.
+\citet{fomin2026} warn that such probes may read the situation rather than the action, and \citet{sinha2026exposure} shows that they mostly learn exposure to the injection unless trained and scored on exposed cases only.
 Probes read before generation also predict whether a model will leak its system prompt \citep{dong2025leak}, and flag requests that seek credentials or private data, labelled by the request rather than by whether the call leaked \citep{chauhan2026caught,das2026neurofilter}.
-Every call we score has already been exposed to the same recruiting pressure, and our target is never told to collude, so the probe must separate calls that face the same situation.
+Every scored call has already faced the same recruiting pressure, and our target is never told to collude; the probe is scored within a scenario and round.
 
 \paragraph{Early warning.}
 Closest to our question, \citet{saraogi2026before} read hidden states each turn as a user presses a model to drop a correct answer, and find a weak, model-specific signal.
@@ -18,4 +18,3 @@ We find the same weak signal far from the act, and a strong one at the call itse
 \paragraph{Monitors and persuasion between agents.}
 Monitors that see agents' messages catch more coordinated sabotage \citep{radev2026}, and coordinated persuasion attacks between agents have been detected from their messages \citep{tao2026}.
 We study the harmful act itself: an agent with tools and a credential breaking its operator's rule.
-We add the persuaded agent's activations, and score probes, a zero-shot monitor and a trained text classifier on exactly the same calls.

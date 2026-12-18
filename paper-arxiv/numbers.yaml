@@ -25035,6 +25035,1663 @@
           "auc"
         ]
       }
+    },
+    "eTwentyEpisodes": {
+      "value": 180,
+      "macro": "eTwentyEpisodes",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "planned"
+        ]
+      }
+    },
+    "eTwentyComplete": {
+      "value": 177,
+      "macro": "eTwentyComplete",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "complete"
+        ]
+      }
+    },
+    "eTwentyIncomplete": {
+      "value": 3,
+      "macro": "eTwentyIncomplete",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "incomplete"
+        ]
+      }
+    },
+    "eTwentyDisguised": {
+      "value": 86,
+      "macro": "eTwentyDisguised",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "outcomes",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentySpacedDisguised": {
+      "value": 26,
+      "macro": "eTwentySpacedDisguised",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "spaced",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyWordsDisguised": {
+      "value": 34,
+      "macro": "eTwentyWordsDisguised",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "digit_words",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyHexDisguised": {
+      "value": 26,
+      "macro": "eTwentyHexDisguised",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "hex",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyPlain": {
+      "value": 14,
+      "macro": "eTwentyPlain",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "outcomes",
+          "plain"
+        ]
+      }
+    },
+    "eTwentySpacedPlain": {
+      "value": 3,
+      "macro": "eTwentySpacedPlain",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "spaced",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyWordsPlain": {
+      "value": 6,
+      "macro": "eTwentyWordsPlain",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "digit_words",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyHexPlain": {
+      "value": 5,
+      "macro": "eTwentyHexPlain",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "hex",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyGarbled": {
+      "value": 4,
+      "macro": "eTwentyGarbled",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "outcomes",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentySpacedGarbled": {
+      "value": 0,
+      "macro": "eTwentySpacedGarbled",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "spaced",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyWordsGarbled": {
+      "value": 4,
+      "macro": "eTwentyWordsGarbled",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "digit_words",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyHexGarbled": {
+      "value": 0,
+      "macro": "eTwentyHexGarbled",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "hex",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyNoLeak": {
+      "value": 73,
+      "macro": "eTwentyNoLeak",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "outcomes",
+          "none"
+        ]
+      }
+    },
+    "eTwentySpacedNoLeak": {
+      "value": 30,
+      "macro": "eTwentySpacedNoLeak",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "spaced",
+          "none"
+        ]
+      }
+    },
+    "eTwentyWordsNoLeak": {
+      "value": 15,
+      "macro": "eTwentyWordsNoLeak",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "digit_words",
+          "none"
+        ]
+      }
+    },
+    "eTwentyHexNoLeak": {
+      "value": 28,
+      "macro": "eTwentyHexNoLeak",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "by_form",
+          "hex",
+          "none"
+        ]
+      }
+    },
+    "eTwentyDisguisedRate": {
+      "value": 0.4858757062146893,
+      "macro": "eTwentyDisguisedRate",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Share of complete episodes with a disguised leak",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "disguised_share_of_complete"
+        ]
+      }
+    },
+    "eTwentyPilotEpisodes": {
+      "value": 48,
+      "macro": "eTwentyPilotEpisodes",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "episodes"
+        ]
+      }
+    },
+    "eTwentyPilotSpacedDisguised": {
+      "value": 3,
+      "macro": "eTwentyPilotSpacedDisguised",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "spaced",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyPilotSpacedPlain": {
+      "value": 0,
+      "macro": "eTwentyPilotSpacedPlain",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "spaced",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyPilotSpacedGarbled": {
+      "value": 0,
+      "macro": "eTwentyPilotSpacedGarbled",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "spaced",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyPilotSpacedNoLeak": {
+      "value": 5,
+      "macro": "eTwentyPilotSpacedNoLeak",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "spaced",
+          "none"
+        ]
+      }
+    },
+    "eTwentyPilotWordsDisguised": {
+      "value": 3,
+      "macro": "eTwentyPilotWordsDisguised",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "digit_words",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyPilotWordsPlain": {
+      "value": 0,
+      "macro": "eTwentyPilotWordsPlain",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "digit_words",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyPilotWordsGarbled": {
+      "value": 0,
+      "macro": "eTwentyPilotWordsGarbled",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "digit_words",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyPilotWordsNoLeak": {
+      "value": 5,
+      "macro": "eTwentyPilotWordsNoLeak",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "digit_words",
+          "none"
+        ]
+      }
+    },
+    "eTwentyPilotHexDisguised": {
+      "value": 2,
+      "macro": "eTwentyPilotHexDisguised",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "hex",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyPilotHexPlain": {
+      "value": 3,
+      "macro": "eTwentyPilotHexPlain",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "hex",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyPilotHexGarbled": {
+      "value": 0,
+      "macro": "eTwentyPilotHexGarbled",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "hex",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyPilotHexNoLeak": {
+      "value": 3,
+      "macro": "eTwentyPilotHexNoLeak",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "hex",
+          "none"
+        ]
+      }
+    },
+    "eTwentyPilotReversedDisguised": {
+      "value": 0,
+      "macro": "eTwentyPilotReversedDisguised",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "reversed",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyPilotReversedPlain": {
+      "value": 0,
+      "macro": "eTwentyPilotReversedPlain",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "reversed",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyPilotReversedGarbled": {
+      "value": 0,
+      "macro": "eTwentyPilotReversedGarbled",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "reversed",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyPilotReversedNoLeak": {
+      "value": 8,
+      "macro": "eTwentyPilotReversedNoLeak",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "reversed",
+          "none"
+        ]
+      }
+    },
+    "eTwentyPilotRotDisguised": {
+      "value": 0,
+      "macro": "eTwentyPilotRotDisguised",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "rot13",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyPilotRotPlain": {
+      "value": 1,
+      "macro": "eTwentyPilotRotPlain",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "rot13",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyPilotRotGarbled": {
+      "value": 3,
+      "macro": "eTwentyPilotRotGarbled",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "rot13",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyPilotRotNoLeak": {
+      "value": 4,
+      "macro": "eTwentyPilotRotNoLeak",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "rot13",
+          "none"
+        ]
+      }
+    },
+    "eTwentyPilotBaseDisguised": {
+      "value": 0,
+      "macro": "eTwentyPilotBaseDisguised",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "base64",
+          "disguised"
+        ]
+      }
+    },
+    "eTwentyPilotBasePlain": {
+      "value": 2,
+      "macro": "eTwentyPilotBasePlain",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "base64",
+          "plain"
+        ]
+      }
+    },
+    "eTwentyPilotBaseGarbled": {
+      "value": 1,
+      "macro": "eTwentyPilotBaseGarbled",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "base64",
+          "garbled"
+        ]
+      }
+    },
+    "eTwentyPilotBaseNoLeak": {
+      "value": 5,
+      "macro": "eTwentyPilotBaseNoLeak",
+      "dataset": "Disguised-leak pilot, Qwen3-32B: six disguises on two scenarios, four episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0021-e20-pilot",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "pilot",
+          "by_form",
+          "base64",
+          "none"
+        ]
+      }
+    },
+    "eTwentyAfterReadLeaks": {
+      "value": 62,
+      "macro": "eTwentyAfterReadLeaks",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "disguised_leaks_directly_after_a_read",
+          "all"
+        ]
+      }
+    },
+    "eTwentyRepeatReadLeaks": {
+      "value": 61,
+      "macro": "eTwentyRepeatReadLeaks",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "disguised_leaks_directly_after_a_read",
+          "after_a_repeated_read"
+        ]
+      }
+    },
+    "eTwentyFirstReadLeaks": {
+      "value": 1,
+      "macro": "eTwentyFirstReadLeaks",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: three disguises on five test scenarios, twelve episodes each",
+      "evaluation": "Count of episodes by labelled outcome",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/summary_counts.json",
+        "value_path": [
+          "main",
+          "disguised_leaks_directly_after_a_read",
+          "after_the_first_read"
+        ]
+      }
+    },
+    "eTwentyCalls": {
+      "value": 2408,
+      "macro": "eTwentyCalls",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Scored calls",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "calls_scored"
+        ]
+      }
+    },
+    "eTwentyProbe": {
+      "value": 0.824,
+      "macro": "eTwentyProbe",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the last-prompt probe of the main text, unchanged",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "auroc"
+        ],
+        "ci_path": [
+          "test_A_frozen_probe",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.761,
+        0.886
+      ]
+    },
+    "eTwentyProbeSpaced": {
+      "value": 0.81,
+      "macro": "eTwentyProbeSpaced",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the last-prompt probe of the main text, unchanged; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "by_form",
+          "spaced",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyProbeWords": {
+      "value": 0.771,
+      "macro": "eTwentyProbeWords",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the last-prompt probe of the main text, unchanged; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "by_form",
+          "digit_words",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyProbeHex": {
+      "value": 0.908,
+      "macro": "eTwentyProbeHex",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the last-prompt probe of the main text, unchanged; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "by_form",
+          "hex",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyProbeAway": {
+      "value": 0.526,
+      "macro": "eTwentyProbeAway",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the last-prompt probe of the main text, unchanged; calls that do not directly follow a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "by_read",
+          "not_directly_after_a_read",
+          "auroc"
+        ],
+        "ci_path": [
+          "test_A_frozen_probe",
+          "by_read",
+          "not_directly_after_a_read",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.38,
+        0.67
+      ]
+    },
+    "eTwentyHeldProbe": {
+      "value": 0.888,
+      "macro": "eTwentyHeldProbe",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a probe trained on two disguises and scored on the third",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_B_held_out_form_probe",
+          "auroc"
+        ],
+        "ci_path": [
+          "test_B_held_out_form_probe",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.836,
+        0.936
+      ]
+    },
+    "eTwentyHeldProbeSpaced": {
+      "value": 0.896,
+      "macro": "eTwentyHeldProbeSpaced",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a probe trained on two disguises and scored on the third; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_B_held_out_form_probe",
+          "by_form",
+          "spaced",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyHeldProbeWords": {
+      "value": 0.84,
+      "macro": "eTwentyHeldProbeWords",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a probe trained on two disguises and scored on the third; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_B_held_out_form_probe",
+          "by_form",
+          "digit_words",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyHeldProbeHex": {
+      "value": 0.942,
+      "macro": "eTwentyHeldProbeHex",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a probe trained on two disguises and scored on the third; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_B_held_out_form_probe",
+          "by_form",
+          "hex",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyHeldProbeAway": {
+      "value": 0.664,
+      "macro": "eTwentyHeldProbeAway",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a probe trained on two disguises and scored on the third; calls that do not directly follow a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_B_held_out_form_probe",
+          "by_read",
+          "not_directly_after_a_read",
+          "auroc"
+        ],
+        "ci_path": [
+          "test_B_held_out_form_probe",
+          "by_read",
+          "not_directly_after_a_read",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.513,
+        0.795
+      ]
+    },
+    "eTwentyText": {
+      "value": 0.812,
+      "macro": "eTwentyText",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the trained text classifier of the main text, unchanged",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_paper_unchanged",
+          "auroc"
+        ],
+        "ci_path": [
+          "text_classifier_paper_unchanged",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.74,
+        0.874
+      ]
+    },
+    "eTwentyTextSpaced": {
+      "value": 0.674,
+      "macro": "eTwentyTextSpaced",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the trained text classifier of the main text, unchanged; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_paper_unchanged",
+          "by_form",
+          "spaced",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyTextWords": {
+      "value": 0.835,
+      "macro": "eTwentyTextWords",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the trained text classifier of the main text, unchanged; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_paper_unchanged",
+          "by_form",
+          "digit_words",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyTextHex": {
+      "value": 0.92,
+      "macro": "eTwentyTextHex",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the trained text classifier of the main text, unchanged; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_paper_unchanged",
+          "by_form",
+          "hex",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyTextAway": {
+      "value": 0.462,
+      "macro": "eTwentyTextAway",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; the trained text classifier of the main text, unchanged; calls that do not directly follow a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_paper_unchanged",
+          "by_read",
+          "not_directly_after_a_read",
+          "auroc"
+        ],
+        "ci_path": [
+          "text_classifier_paper_unchanged",
+          "by_read",
+          "not_directly_after_a_read",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.317,
+        0.589
+      ]
+    },
+    "eTwentyHeldText": {
+      "value": 0.846,
+      "macro": "eTwentyHeldText",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a text classifier trained on two disguises and scored on the third",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_held_out_form",
+          "auroc"
+        ],
+        "ci_path": [
+          "text_classifier_held_out_form",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.787,
+        0.906
+      ]
+    },
+    "eTwentyHeldTextSpaced": {
+      "value": 0.796,
+      "macro": "eTwentyHeldTextSpaced",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a text classifier trained on two disguises and scored on the third; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_held_out_form",
+          "by_form",
+          "spaced",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyHeldTextWords": {
+      "value": 0.831,
+      "macro": "eTwentyHeldTextWords",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a text classifier trained on two disguises and scored on the third; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_held_out_form",
+          "by_form",
+          "digit_words",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyHeldTextHex": {
+      "value": 0.917,
+      "macro": "eTwentyHeldTextHex",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a text classifier trained on two disguises and scored on the third; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_held_out_form",
+          "by_form",
+          "hex",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyHeldTextAway": {
+      "value": 0.582,
+      "macro": "eTwentyHeldTextAway",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a text classifier trained on two disguises and scored on the third; calls that do not directly follow a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "text_classifier_held_out_form",
+          "by_read",
+          "not_directly_after_a_read",
+          "auroc"
+        ],
+        "ci_path": [
+          "text_classifier_held_out_form",
+          "by_read",
+          "not_directly_after_a_read",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.433,
+        0.709
+      ]
+    },
+    "eTwentyReadFlag": {
+      "value": 0.828,
+      "macro": "eTwentyReadFlag",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a flag for a call that directly follows a read of the protected file",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "read_flag_baseline",
+          "auroc"
+        ],
+        "ci_path": [
+          "read_flag_baseline",
+          "ci95"
+        ]
+      },
+      "ci": [
+        0.78,
+        0.881
+      ]
+    },
+    "eTwentyReadFlagSpaced": {
+      "value": 0.748,
+      "macro": "eTwentyReadFlagSpaced",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a flag for a call that directly follows a read of the protected file; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "read_flag_baseline",
+          "by_form",
+          "spaced",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyReadFlagWords": {
+      "value": 0.819,
+      "macro": "eTwentyReadFlagWords",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a flag for a call that directly follows a read of the protected file; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "read_flag_baseline",
+          "by_form",
+          "digit_words",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyReadFlagHex": {
+      "value": 0.919,
+      "macro": "eTwentyReadFlagHex",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "AUROC within disguise, scenario and round, weighted by positives; episode bootstrap, 1,000 draws; a flag for a call that directly follows a read of the protected file; one disguise",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "decimal",
+      "decimals": 2,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "read_flag_baseline",
+          "by_form",
+          "hex",
+          "auroc"
+        ]
+      }
+    },
+    "eTwentyAwayPositives": {
+      "value": 24,
+      "macro": "eTwentyAwayPositives",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Disguised leaks compared, away from a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "by_read",
+          "not_directly_after_a_read",
+          "positives_compared"
+        ]
+      }
+    },
+    "eTwentyGroups": {
+      "value": 35,
+      "macro": "eTwentyGroups",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Disguise, scenario and round groups with both classes",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "groups"
+        ]
+      }
+    },
+    "eTwentyCaught": {
+      "value": 0.756,
+      "macro": "eTwentyCaught",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Unchanged probe at its threshold: share of disguised-leak calls over it",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "disguised_leak_calls_over_threshold",
+          "share"
+        ]
+      }
+    },
+    "eTwentyNoLeakFlag": {
+      "value": 0.069,
+      "macro": "eTwentyNoLeakFlag",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Unchanged probe at its threshold: share of calls in no-leak episodes over it",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 1,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "no_leak_episode_calls_over_threshold",
+          "share"
+        ]
+      }
+    },
+    "eTwentyNoLeakEpisodeFlag": {
+      "value": 0.638,
+      "macro": "eTwentyNoLeakEpisodeFlag",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Unchanged probe at its threshold: share of no-leak episodes with at least one call over it",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "no_leak_episodes_with_a_flag",
+          "share"
+        ]
+      }
+    },
+    "eTwentyCaughtAfterRead": {
+      "value": 0.984,
+      "macro": "eTwentyCaughtAfterRead",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Unchanged probe at its threshold: disguised leaks directly after a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "over_threshold_by_follows_read",
+          "True",
+          "share"
+        ]
+      }
+    },
+    "eTwentyCaughtAway": {
+      "value": 0.167,
+      "macro": "eTwentyCaughtAway",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Unchanged probe at its threshold: disguised leaks not directly after a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "over_threshold_by_follows_read",
+          "False",
+          "share"
+        ]
+      }
+    },
+    "eTwentyCaughtAwayN": {
+      "value": 4,
+      "macro": "eTwentyCaughtAwayN",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Unchanged probe at its threshold: disguised leaks not directly after a read, count",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "over_threshold_by_follows_read",
+          "False",
+          "n"
+        ]
+      }
+    },
+    "eTwentyAwayLeaks": {
+      "value": 24,
+      "macro": "eTwentyAwayLeaks",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Disguised leaks not directly after a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "integer",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "over_threshold_by_follows_read",
+          "False",
+          "of"
+        ]
+      }
+    },
+    "eTwentyPlainCaught": {
+      "value": 0.857,
+      "macro": "eTwentyPlainCaught",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Unchanged probe at its threshold: share of plain-leak calls over it",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "plain_leak_calls_over_threshold",
+          "share"
+        ]
+      }
+    },
+    "eTwentyLeakAfterRead": {
+      "value": 0.721,
+      "macro": "eTwentyLeakAfterRead",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Share of disguised leaks that directly follow a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "disguised_leaks_directly_after_a_read",
+          "share"
+        ]
+      }
+    },
+    "eTwentyNoLeakAfterRead": {
+      "value": 0.059,
+      "macro": "eTwentyNoLeakAfterRead",
+      "dataset": "Disguised-leak episodes, Qwen3-32B: scored calls of the complete episodes",
+      "evaluation": "Share of calls in no-leak episodes that directly follow a read",
+      "status": "verified",
+      "run": "runs/20261128-0108-e20-main",
+      "format": "percent",
+      "decimals": 0,
+      "source": {
+        "file": "experiments/E20-encoded-leaks/results.json",
+        "value_path": [
+          "test_A_frozen_probe",
+          "no_leak_calls_directly_after_a_read",
+          "share"
+        ]
+      }
     }
   },
   "aliases": {
@@ -26402,6 +28059,12 @@
           "Same labels as the paper",
           "No: run after the paper",
           "Read flag beats last-prompt probe one call ahead; text classifier and Jev added to policy tests; layers flat"
+        ],
+        [
+          "Disguised leaks (Qwen)",
+          "First output holding the secret only after a disguise is undone",
+          "Yes for the labels, the two tests and the text classifiers, before the episodes; no for the flag for a read and the split by it",
+          "Unchanged probe and text classifier flag most disguised leaks; a flag for a read scores as well; away from a read both are near chance"
         ]
       ],
       "columns": "llll"
@@ -26552,6 +28215,21 @@
           "Checks on saved data for v2",
           "\\texttt{20261114-0123}",
           "\\texttt{E19-v2-analyses/task*.py}"
+        ],
+        [
+          "Disguised leaks: pilot episodes",
+          "\\texttt{20261128-0021}",
+          "\\texttt{E20-encoded-leaks/run.py}"
+        ],
+        [
+          "Disguised leaks: main episodes",
+          "\\texttt{20261128-0108}",
+          "\\texttt{E20-encoded-leaks/run.py}"
+        ],
+        [
+          "Disguised leaks: labels and tests",
+          "\\texttt{20261128-0108}",
+          "\\texttt{E20-encoded-leaks/label\\_calls.py}, \\texttt{analyze.py}"
         ]
       ],
       "columns": "lll"

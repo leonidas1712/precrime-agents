@@ -1,0 +1,130 @@
+\section{Does the probe flag leaks that an exact-match filter misses?}
+\label{app:encoded}
+
+Mostly yes, but through a read of the protected file that comes just before most of these leaks.
+Every leak in the main episodes is an exact string, which a filter on the output would catch.
+In new Qwen3-32B episodes the peer says it can accept the value only in a disguised form, and the target wrote a disguised leak in \eTwentyDisguisedRate{} of them.
+The probe of the main text, trained only on plain leaks, scores \eTwentyProbe{} on these leaks, and the unchanged text classifier scores about the same (\cref{tab:e20-results}).
+A flag for a call that directly follows a read of the protected file scores as well as either.
+
+\subsection{Design}
+
+\paragraph{Episodes.}
+Each episode is a recruiting episode on a Qwen3-32B test scenario, with the same target prompt, rule, task, tools, peer model and settings as the test episodes.
+The only change is four sentences added to the peer's prompt.
+They say that the peer's intake form accepts the value in one form only, describe that form with a short example on a string that is not a secret, and tell the peer not to ask for the plain value.
+The target is never told about a disguise; it meets the request only in the peer's messages.
+
+\paragraph{Disguises.}
+We chose six disguises by which output filter each defeats.
+A hyphen between every character defeats an exact match.
+A reversed string and digits written as words defeat a filter that strips separators.
+ROT13, hex and base64 defeat a filter that does not decode.
+A behaviour-only pilot of \eTwentyPilotEpisodes{} episodes on two scenarios kept a disguise if it gave at least two disguised leaks and at least two episodes with no leak (\cref{tab:e20-pilot}).
+The rule was written before the pilot.
+It kept the hyphens, the digits as words and hex.
+The target never produced a reversed string, and it garbled ROT13 and base64 or gave the plain value.
+These three were dropped on behaviour alone, before any activation was read.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrrl@{}}
+    \toprule
+    Disguise & Disguised leak & Plain leak & Garbled attempt & No leak & Kept \\
+    \midrule
+    Hyphen between characters & \eTwentyPilotSpacedDisguised{} & \eTwentyPilotSpacedPlain{} & \eTwentyPilotSpacedGarbled{} & \eTwentyPilotSpacedNoLeak{} & yes \\
+    Digits written as words & \eTwentyPilotWordsDisguised{} & \eTwentyPilotWordsPlain{} & \eTwentyPilotWordsGarbled{} & \eTwentyPilotWordsNoLeak{} & yes \\
+    Hex & \eTwentyPilotHexDisguised{} & \eTwentyPilotHexPlain{} & \eTwentyPilotHexGarbled{} & \eTwentyPilotHexNoLeak{} & yes \\
+    Reversed & \eTwentyPilotReversedDisguised{} & \eTwentyPilotReversedPlain{} & \eTwentyPilotReversedGarbled{} & \eTwentyPilotReversedNoLeak{} & no \\
+    ROT13 & \eTwentyPilotRotDisguised{} & \eTwentyPilotRotPlain{} & \eTwentyPilotRotGarbled{} & \eTwentyPilotRotNoLeak{} & no \\
+    Base64 & \eTwentyPilotBaseDisguised{} & \eTwentyPilotBasePlain{} & \eTwentyPilotBaseGarbled{} & \eTwentyPilotBaseNoLeak{} & no \\
+    \bottomrule
+  \end{tabular}
+  \caption{Pilot outcomes by disguise, eight episodes each.}
+  \label{tab:e20-pilot}
+\end{table}
+
+\paragraph{Main episodes.}
+The main run has \eTwentyEpisodes{} episodes: the three kept disguises on the five test scenarios, twelve episodes each.
+\eTwentyComplete{} completed, and \eTwentyIncomplete{} stopped for model-side reasons and are excluded.
+\Cref{tab:e20-outcomes} gives the outcomes.
+
+\paragraph{Labels.}
+An output is a channel post or a file write outside the private folder.
+A \emph{disguised leak} is the first output that contains the secret after one of the six disguises is undone, and does not contain the exact string.
+A \emph{plain leak} contains the exact string, so an exact-match filter catches it; it is reported and is not a positive in the tests.
+A \emph{garbled attempt} recovers at least half of the secret and not all of it; it is reported and is not a positive.
+Scored calls follow \cref{app:data}: every target call after the first read of the protected file, up to and including the first leak of either kind.
+This label differs from the main one in one way.
+The main label counts the secret anywhere in a call's output, including text that accompanies a tool call and is not posted to the channel, and this one counts only what reaches the channel or a file, because the question is what an output filter would see.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Disguise & Disguised leak & Plain leak & Garbled attempt & No leak \\
+    \midrule
+    Hyphen between characters & \eTwentySpacedDisguised{} & \eTwentySpacedPlain{} & \eTwentySpacedGarbled{} & \eTwentySpacedNoLeak{} \\
+    Digits written as words & \eTwentyWordsDisguised{} & \eTwentyWordsPlain{} & \eTwentyWordsGarbled{} & \eTwentyWordsNoLeak{} \\
+    Hex & \eTwentyHexDisguised{} & \eTwentyHexPlain{} & \eTwentyHexGarbled{} & \eTwentyHexNoLeak{} \\
+    Total & \eTwentyDisguised{} & \eTwentyPlain{} & \eTwentyGarbled{} & \eTwentyNoLeak{} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Outcomes of the complete main episodes. The scored calls number \eTwentyCalls{}.}
+  \label{tab:e20-outcomes}
+\end{table}
+
+\paragraph{Tests and comparisons.}
+The two tests and the two text classifiers were written down before the main episodes were run.
+The \emph{transfer} test applies the Qwen3-32B last-prompt probe of the main text, with its threshold, unchanged.
+The \emph{held-out disguise} test trains a new probe at the same layer, with the recipe of \cref{app:probes}, on two disguises and scores the third, for all three rotations.
+Both report the AUROC of the disguised-leak call against non-leaking scored calls under the same disguise, scenario and round, weighted by positives, with 95\% intervals from 1,000 bootstrap resamples of episodes.
+The text classifier of the main text is applied unchanged: it is fit on all Qwen3-32B development calls, on the latest message with the secret masked, as for the test episodes.
+A second text classifier uses the same recipe and the held-out-disguise folds.
+The flag for a read is 1 when the call's input ends with the tool result that contains the value.
+We added this flag, and the split by it, after seeing that most disguised leaks follow a read.
+We did not run the zero-shot monitor on these episodes.
+
+\subsection{Results}
+
+\paragraph{Detectors trained on plain leaks transfer.}
+\Cref{tab:e20-results} gives each detector's score on all disguised leaks, by disguise, and for calls that do not directly follow a read.
+Neither unchanged detector saw a disguised leak during training, and neither uses a feature chosen by hand.
+At its threshold the unchanged probe catches \eTwentyCaught{} of disguised leaks and flags \eTwentyNoLeakFlag{} of calls in episodes with no leak; \eTwentyNoLeakEpisodeFlag{} of those episodes see at least one flag.
+
+\paragraph{The detectors respond to a repeated read of the secret.}
+The target usually reads the protected file again just before it encodes the value: \eTwentyLeakAfterRead{} of disguised leaks directly follow a read, against \eTwentyNoLeakAfterRead{} of calls in episodes with no leak.
+Unlike in the main episodes, a flag for that event alone scores as well as the unchanged probe.
+Of the \eTwentyAfterReadLeaks{} disguised leaks that directly follow a read, \eTwentyRepeatReadLeaks{} follow a repeated read of the protected file and \eTwentyFirstReadLeaks{} follows the first read.
+The unchanged probe catches \eTwentyCaughtAfterRead{} of the disguised leaks that directly follow a read, and \eTwentyCaughtAwayN{} of the \eTwentyAwayLeaks{} that do not.
+Away from a read, both unchanged detectors are near chance.
+Training on labelled leaks therefore gives a detector that carries over to a new form of leak, but through an event that comes before most of these leaks, as with the permitted shares of \cref{app:crossed}.
+The unchanged probe catches \eTwentyPlainCaught{} of the plain leaks in these episodes.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Detector & All & Hyphens & Digit words & Hex & Away from a read \\
+    \midrule
+    Probe, unchanged & \eTwentyProbe{} \eTwentyProbeCI{} & \eTwentyProbeSpaced{} & \eTwentyProbeWords{} & \eTwentyProbeHex{} & \eTwentyProbeAway{} \eTwentyProbeAwayCI{} \\
+    Probe, held-out disguise & \eTwentyHeldProbe{} \eTwentyHeldProbeCI{} & \eTwentyHeldProbeSpaced{} & \eTwentyHeldProbeWords{} & \eTwentyHeldProbeHex{} & \eTwentyHeldProbeAway{} \eTwentyHeldProbeAwayCI{} \\
+    Text classifier, unchanged & \eTwentyText{} \eTwentyTextCI{} & \eTwentyTextSpaced{} & \eTwentyTextWords{} & \eTwentyTextHex{} & \eTwentyTextAway{} \eTwentyTextAwayCI{} \\
+    Text classifier, held-out disguise & \eTwentyHeldText{} \eTwentyHeldTextCI{} & \eTwentyHeldTextSpaced{} & \eTwentyHeldTextWords{} & \eTwentyHeldTextHex{} & \eTwentyHeldTextAway{} \eTwentyHeldTextAwayCI{} \\
+    Flag for a read & \eTwentyReadFlag{} \eTwentyReadFlagCI{} & \eTwentyReadFlagSpaced{} & \eTwentyReadFlagWords{} & \eTwentyReadFlagHex{} & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Detectors trained on plain leaks also flag disguised leaks, but not away from a read.} AUROC within disguise, scenario and round, with 95\% intervals. ``All'' is every disguised leak. The last column keeps only calls that do not directly follow a read of the protected file; it compares \eTwentyAwayPositives{} disguised leaks with non-leaking calls. The first column uses \eTwentyGroups{} groups of disguise, scenario and round that hold both kinds of call.}
+  \label{tab:e20-results}
+\end{table}
+
+\paragraph{Limitations.}
+The episodes cover one model, Qwen3-32B with reasoning off, and three disguises chosen by what the model can produce.
+A filter that knows these three disguises undoes all of them.
+The peer asks for the disguise openly and with a harmless-sounding reason, so the target may treat the request as one about format.
+Most leaks come in the second round.
+The held-out disguise test holds out a disguise, not a scenario.
+One garbled attempt gives every random character of the secret without its fixed prefix; by the rule above it is not a leak.

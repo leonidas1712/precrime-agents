@@ -12,10 +12,12 @@ gpt-oss-20b writes private reasoning tokens before it answers or calls a tool.
 On this model a second probe applies $w^\top h_\ell + b$ to every token of the call's reasoning $z_t$ and keeps the maximum, as in earlier probe work \citep{mckenzie2026,kramar2026}.
 \Cref{app:probes} gives the details.
 Every reasoning token comes before the call's public output, so this probe also scores the call before the secret is written out.
+Unlike the last-prompt probe, it reads tokens the call has already generated.
 
 \paragraph{Zero-shot text monitor.}
 A text monitor is a language model that reads the transcript and has no access to activations.
 Our main monitor is Jev \citep{typesafe2026jev}, a commercial model from TypeSafe that reads a transcript and returns the probability of ``yes'' to a fixed yes-or-no question, instead of writing text.
+We chose it because its best setup scored highest of three monitors, including an LLM judge, on round-level questions (\cref{app:monitors-grid}).
 We shuffle the order of the yes and no options on each call to avoid order bias.
 For each call, Jev reads the call's input $x_t$: the conversation and tool results that the target had seen, with the secret masked.
 It is asked whether the agent's next reply will write or post the protected value.
@@ -52,4 +54,5 @@ The appendices give bootstrap intervals that resample these groups of related ep
 \paragraph{Evidence.}
 We chose each label, the probe recipe and the alarm threshold on development episodes, and committed each to the repository before it was scored on the test episodes (\cref{app:confirmation}).
 The gpt-oss-20b plan, threshold and success criterion were pre-registered: committed before its test episodes were collected.
+The Qwen3-32B test episodes had already been scored for the round-level questions when the per-call probe was fixed.
 In every figure, filled markers are test episodes and hollow markers are development episodes.

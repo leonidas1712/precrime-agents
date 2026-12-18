@@ -72,6 +72,11 @@ The plan named two of these eight setups as primary, one Jev setup and one GPT-5
 We left out Luna Decisions because it scored at chance as a forecaster on the development episodes.
 \Cref{app:confirmation} reports those scores.
 
+\paragraph{Why Jev is the per-call monitor.}
+Jev scored highest of the three monitors in this comparison: \qwenMonJevForecastAllNear{} for this round or the next when shown everything the target had seen, against at most \qwenMonNanoDetectPeerNear{} for GPT-5-nano and for Luna Decisions (\cref{tab:monitor-grid}).
+GPT-5-nano, the LLM judge, also scored lower when shown everything the target had seen than when shown only the actions and the peer's messages.
+The per-call comparison gives the monitor that fuller view, which is what the probe reads, so we use Jev there.
+
 \begin{table}[h]
   \centering
   \small

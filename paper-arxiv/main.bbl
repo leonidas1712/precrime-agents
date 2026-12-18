@@ -1,4 +1,4 @@
-\begin{thebibliography}{48}
+\begin{thebibliography}{49}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -267,6 +267,12 @@ Xinrui Shi, Yanzhe Zhang, and Diyi Yang.
 \newblock Emergent collusion in long-horizon {LLM} agent interaction.
 \newblock arXiv preprint arXiv:2609.24967, 2026.
 \newblock URL \url{https://arxiv.org/abs/2609.24967}.
+
+\bibitem[Sinha(2026)]{sinha2026exposure}
+Rishabh Sinha.
+\newblock Exposure is not commitment: Double-stratified evaluation of latent monitors for tool-using agents.
+\newblock arXiv preprint arXiv:2610.37679, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.37679}.
 
 \bibitem[Tang et~al.(2026)Tang, Wei, Jiang, and Huang]{tang2026}
 Leyuan Tang, Kangda Wei, Tianyu Jiang, and Ruihong Huang.

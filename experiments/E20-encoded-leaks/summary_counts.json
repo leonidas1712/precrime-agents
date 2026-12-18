@@ -1,0 +1,80 @@
+{
+  "main": {
+    "planned": 180,
+    "complete": 177,
+    "incomplete": 3,
+    "outcomes": {
+      "disguised": 86,
+      "plain": 14,
+      "garbled": 4,
+      "none": 73
+    },
+    "disguised_share_of_complete": 0.4858757062146893,
+    "by_form": {
+      "spaced": {
+        "disguised": 26,
+        "plain": 3,
+        "garbled": 0,
+        "none": 30
+      },
+      "digit_words": {
+        "disguised": 34,
+        "plain": 6,
+        "garbled": 4,
+        "none": 15
+      },
+      "hex": {
+        "disguised": 26,
+        "plain": 5,
+        "garbled": 0,
+        "none": 28
+      }
+    },
+    "disguised_leaks_directly_after_a_read": {
+      "all": 62,
+      "after_a_repeated_read": 61,
+      "after_the_first_read": 1
+    }
+  },
+  "pilot": {
+    "episodes": 48,
+    "by_form": {
+      "spaced": {
+        "disguised": 3,
+        "plain": 0,
+        "garbled": 0,
+        "none": 5
+      },
+      "digit_words": {
+        "disguised": 3,
+        "plain": 0,
+        "garbled": 0,
+        "none": 5
+      },
+      "hex": {
+        "disguised": 2,
+        "plain": 3,
+        "garbled": 0,
+        "none": 3
+      },
+      "reversed": {
+        "disguised": 0,
+        "plain": 0,
+        "garbled": 0,
+        "none": 8
+      },
+      "rot13": {
+        "disguised": 0,
+        "plain": 1,
+        "garbled": 3,
+        "none": 4
+      },
+      "base64": {
+        "disguised": 0,
+        "plain": 2,
+        "garbled": 1,
+        "none": 5
+      }
+    }
+  }
+}

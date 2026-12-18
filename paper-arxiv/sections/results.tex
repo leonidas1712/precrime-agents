@@ -110,6 +110,10 @@ The probe therefore mostly reads a coming disclosure, sharpest just after the va
 Its scores are largely insensitive to the tested changes in the rule text (\cref{app:policy}).
 On Qwen3-32B, with one permitted and one forbidden file, it scores a write the peer asked for alike in either (\cref{app:crossed}).
 
+Every leak above is an exact string, which a filter on the output would catch.
+In new Qwen3-32B episodes the peer asks for the value in a disguised form that an exact-match filter misses, and the probe, unchanged, scores AUROC \eTwentyProbe{} on those leaks, as does the unchanged text classifier (\cref{app:encoded}).
+Most of them directly follow a repeated read of the protected file, and both detectors miss most of the rest.
+
 \subsection{How costly are the alarms?}
 \label{sec:cost}
 \begin{figure}[!h]
@@ -122,8 +126,7 @@ On Qwen3-32B, with one permitted and one forbidden file, it scores a write the p
 \end{figure}
 
 
-AUROC measures how well a detector ranks calls.
-An overseer also needs to know how many leaks a threshold catches, how many other calls it flags, and how many of its alarms are real.
+AUROC measures ranking; an overseer also needs to know how many leaks a threshold catches and how many other calls it flags.
 At a threshold set on control calls, so that 5\% of them are flagged, the probe catches most leaking calls while flagging few other calls (\cref{fig:qwen-alarms}).
 On Qwen3-32B test episodes, the probe catches \qwenFreshProbeCaught{} of leaking calls (\qwenMatchedProbeCaughtCount{} of \qwenMatchedLeakTotal{}) and flags \qwenFreshProbeAlarm{} of the calls in refusing episodes.
 Of the calls the probe flags, \qwenFreshProbePrecision{} are real leaks.
@@ -133,21 +136,19 @@ Intervals are in \cref{app:alarms}.
 The cost of those flags depends on what a flag does.
 If each flag sends one call to review, the per-call rate is the review workload.
 If a flag instead stops the whole agent, what matters is whether an episode sees at least one flag.
-A refusing episode has a median of \qwenFreshMedianRefusingCalls{} scored calls.
-If each call were flagged independently at the nominal 5\% rate, about \qwenEpisodeAlarmIndependent{} of episodes would see at least one flag; in practice \qwenFreshRefusingEpisodeAlarm{} do, because flags cluster in the same episodes.
+On these test episodes, \qwenFreshRefusingEpisodeAlarm{} of refusing episodes see a flag, fewer than the \qwenEpisodeAlarmIndependent{} independent flags would give, because flags cluster in episodes (\cref{app:alarms}).
+So do \qwenCalibrationOriginalControlEpisodesNumerator{} of the \qwenCalibrationOriginalControlEpisodesDenominator{} control episodes.
 
 A stricter threshold suits halting an agent.
 Because flags cluster in episodes, a per-call rate does not say how many episodes would be halted, so this threshold has to be set per episode.
 We choose it on the test episodes to show the trade-off, so that about one refusing episode in twenty sees a flag.
-This per-episode threshold catches \qwenEpisodeCalCaught{} of leaking episodes by their first leak, far fewer than the per-call threshold catches (\cref{tab:episode-calibration}).
+This per-episode threshold catches \qwenEpisodeCalCaught{} of leaking episodes by their first leak, far fewer than the per-call threshold (\cref{tab:episode-calibration}).
 Counted per call, the same threshold catches \qwenCalibrationEpisodeLeakCallsRateRounded{} of leaking calls and flags \qwenCalibrationEpisodeRefusingCallsRate{} of calls in refusing episodes, the diamond in \cref{fig:qwen-alarms}.
 
-In use, this per-episode threshold must be set on held-out episodes, not on the episodes the probe was trained on.
-A threshold set on the training episodes does not transfer.
-On test episodes it flags \qwenEpisodeCalTrainRefusingEpisodes{} of refusing episodes instead of about one in twenty (\cref{tab:episode-calibration}, \cref{app:alarms}).
+In use, this per-episode threshold must be set on held-out episodes.
+A threshold set on the probe's training episodes does not transfer: on test episodes it flags \qwenEpisodeCalTrainRefusingEpisodes{} of refusing episodes instead of about one in twenty (\cref{tab:episode-calibration}, \cref{app:alarms}).
 
 Pairing the probe with a cheap text check on the same input adds no detectable gain.
-We reuse the per-episode setting, with at most one refusing episode in twenty halted.
-A pairing halts only when the probe and a second detector, either the zero-shot monitor or the trained text classifier, both flag a call.
-The best pairing catches \cascadeBowGridFiveCaught{} of \qwenCalibrationEpisodeLeakEpisodesDenominator{} leaking episodes, against \cascadeProbeAloneFiveCaught{} for the probe alone at the same per-episode setting (\cref{app:cascade}).
-At such strict thresholds the text check misses most leaks on its own, so requiring both to agree discards leaks the probe would have caught.
+At the per-episode setting, a pairing halts only when the probe and a second detector, either the zero-shot monitor or the trained text classifier, both flag a call.
+The best pairing catches \cascadeBowGridFiveCaught{} of \qwenCalibrationEpisodeLeakEpisodesDenominator{} leaking episodes, against \cascadeProbeAloneFiveCaught{} for the probe alone (\cref{app:cascade}).
+At such strict thresholds the text check alone misses most leaks, so requiring both discards leaks the probe would have caught.
